@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="open_search"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_search"
+        android:shortcutShortLabel="@string/shortcut_search_short"
+        android:shortcutLongLabel="@string/shortcut_search_long">
+        <intent
+            android:action="com.example.shotbrain.action.OPEN_SEARCH"
+            android:targetPackage="com.example.shotbrain"
+            android:targetClass="com.example.shotbrain.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="open_cleanup"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_cleanup"
+        android:shortcutShortLabel="@string/shortcut_cleanup_short"
+        android:shortcutLongLabel="@string/shortcut_cleanup_long">
+        <intent
+            android:action="com.example.shotbrain.action.OPEN_CLEANUP"
+            android:targetPackage="com.example.shotbrain"
+            android:targetClass="com.example.shotbrain.MainActivity" />
+    </shortcut>
+</shortcuts>

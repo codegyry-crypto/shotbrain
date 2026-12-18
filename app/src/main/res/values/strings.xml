@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Архив скринов</string>
+
+    <!-- Navigation -->
+    <string name="nav_feed">Лента</string>
+    <string name="nav_cleanup">Очистка</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Feed & Search -->
+    <string name="feed_title">Скриншоты</string>
+    <string name="search_placeholder">Пароль, адрес, чек или слово со скрина</string>
+    <string name="search_label">Поиск по скриншотам</string>
+    <string name="search_clear">Очистить поиск</string>
+    <string name="search_results_empty_title">Ничего не нашлось</string>
+    <string name="search_results_empty_body">По запросу «%1$s» нет совпадений. Попробуйте другое слово или сбросьте фильтры.</string>
+    <string name="action_reset_filters">Сбросить фильтры</string>
+
+    <plurals name="search_results_count">
+        <item quantity="one">Найден %1$d скриншот</item>
+        <item quantity="few">Найдено %1$d скриншота</item>
+        <item quantity="many">Найдено %1$d скриншотов</item>
+        <item quantity="other">Найдено %1$d скриншотов</item>
+    </plurals>
+
+    <plurals name="screenshots_count">
+        <item quantity="one">%1$d скриншот</item>
+        <item quantity="few">%1$d скриншота</item>
+        <item quantity="many">%1$d скриншотов</item>
+        <item quantity="other">%1$d скриншотов</item>
+    </plurals>
+
+    <!-- Categories -->
+    <string name="category_all">Все</string>
+    <string name="category_codes">Коды и пароли</string>
+    <string name="category_qr">QR и штрихкоды</string>
+    <string name="category_receipts">Чеки и покупки</string>
+    <string name="category_addresses">Адреса и карты</string>
+    <string name="category_links">Ссылки и статьи</string>
+    <string name="category_tickets">Билеты и брони</string>
+    <string name="category_chats">Переписки</string>
+    <string name="category_no_text">Без текста</string>
+    <string name="category_other">Прочее</string>
+    <string name="category_pinned">Закреплённые</string>
+
+    <!-- Indexing & Permissions -->
+    <string name="indexing_progress">Индексация: %1$d из %2$d</string>
+    <string name="action_pause_indexing">Приостановить индексацию</string>
+    <string name="action_resume_indexing">Продолжить индексацию</string>
+    <string name="empty_archive_title">Здесь появятся ваши скриншоты</string>
+    <string name="empty_archive_body">Откройте доступ к галерее — приложение разберёт текст, пароли, адреса и чеки прямо на телефоне, без интернета.</string>
+    <string name="action_grant_access">Выдать доступ к галерее</string>
+    <string name="action_open_settings">Открыть настройки</string>
+    <string name="partial_access_banner">Открыт доступ только к выбранным снимкам</string>
+    <string name="action_choose_more_photos">Довыбрать</string>
+    <string name="date_all">За всё время</string>
+    <string name="date_today">Сегодня</string>
+    <string name="date_7_days">7 дней</string>
+    <string name="date_30_days">30 дней</string>
+    <string name="error_load_title">Не удалось открыть архив</string>
+    <string name="error_load_body">База данных или папка галереи недоступны. Проверьте разрешения и повторите попытку.</string>
+    <string name="action_retry">Повторить</string>
+
+    <!-- Card & Detail -->
+    <string name="cd_screenshot_pinned">Закреплено, защищено от очистки</string>
+    <string name="cd_open_screenshot">Открыть скриншот от %1$s</string>
+    <string name="cd_back">Вернуться назад</string>
+    <string name="detail_placeholder_title">Просмотр скриншота</string>
+    <string name="detail_placeholder_body">Экран просмотра, оверлей выделения текста и быстрые действия подключаются на Этапе 1.</string>
+    <string name="action_pin">Закрепить скриншот</string>
+    <string name="action_unpin">Открепить скриншот</string>
+    <string name="action_share">Поделиться скриншотом</string>
+    <string name="action_more">Дополнительные действия</string>
+    <string name="action_rescan">Пересканировать текст</string>
+    <string name="action_toggle_text_overlay">Текст на фото</string>
+    <string name="action_copy_all_text">Скопировать текст</string>
+    <string name="detail_quick_actions">Быстрые действия</string>
+    <string name="detail_tags_label">Теги</string>
+    <string name="detail_tags_placeholder">Добавить тег</string>
+    <string name="action_add_tag">Добавить тег</string>
+    <string name="cd_remove_tag">Убрать тег %1$s</string>
+    <string name="detail_qr_section">Данные QR-кода</string>
+    <string name="detail_note_label">Заметка</string>
+    <string name="detail_note_placeholder">Например: роутер у Серёги или код от домофона</string>
+    <string name="detail_ocr_section">Распознанный текст</string>
+    <string name="detail_indexing_pending">Текст ещё распознаётся…</string>
+    <string name="detail_indexing_failed">Не удалось распознать текст — попробуйте «Пересканировать текст» в меню.</string>
+    <string name="action_change_category">Сменить категорию</string>
+    <string name="snackbar_category_updated">Категория изменена</string>
+    <string name="snackbar_copied">Скопировано</string>
+    <string name="snackbar_rescan_started">Пересканирование запущено</string>
+    <string name="snackbar_no_app">На телефоне нет приложения для этого действия</string>
+    <string name="action_copy_wifi">Пароль Wi-Fi</string>
+    <string name="action_copy_code">Скопировать</string>
+    <string name="action_call">Позвонить</string>
+    <string name="action_open_link">Открыть ссылку</string>
+    <string name="action_open_map">На карте</string>
+    <string name="action_send_email">Написать</string>
+    <string name="action_add_calendar">В календарь</string>
+    <string name="meta_date">Дата</string>
+    <string name="meta_size">Размер</string>
+    <string name="meta_resolution">Разрешение</string>
+    <string name="meta_folder">Папка</string>
+
+    <!-- Cleanup & Settings -->
+    <string name="cleanup_title">Очистка</string>
+    <string name="cleanup_empty_title">Пока всё чисто</string>
+    <string name="cleanup_empty_body">Старые коды, дубликаты и разовые чеки появятся здесь после индексации. Ничего не удаляется без подтверждения.</string>
+    <string name="cleanup_mode_queue">По одному</string>
+    <string name="cleanup_mode_grid">Сеткой</string>
+    <string name="cleanup_reason_duplicate">Похожий дубликат</string>
+    <string name="cleanup_reason_code">Старый код</string>
+    <string name="cleanup_reason_ticket">Прошедший билет или QR</string>
+    <string name="cleanup_reason_receipt">Старый чек</string>
+    <string name="cleanup_reason_no_text">Без текста</string>
+    <string name="action_move_to_trash">В корзину</string>
+    <string name="action_move_selected_to_trash">Перенести в корзину (%1$d)</string>
+    <string name="action_keep">Оставить</string>
+    <string name="action_select_all">Выбрать все</string>
+    <string name="action_clear_selection">Снять выбор</string>
+    <string name="action_undo">Отменить</string>
+    <string name="snackbar_moved_to_trash">Перенесено в корзину</string>
+    <string name="snackbar_restored">Восстановлено из корзины</string>
+
+    <plurals name="cleanup_waiting_count">
+        <item quantity="one">%1$d скриншот ждёт разбора</item>
+        <item quantity="few">%1$d скриншота ждут разбора</item>
+        <item quantity="many">%1$d скриншотов ждут разбора</item>
+        <item quantity="other">%1$d скриншотов ждут разбора</item>
+    </plurals>
+
+    <plurals name="cleanup_remaining_in_queue">
+        <item quantity="one">Остался %1$d в очереди</item>
+        <item quantity="few">Осталось %1$d в очереди</item>
+        <item quantity="many">Осталось %1$d в очереди</item>
+        <item quantity="other">Осталось %1$d в очереди</item>
+    </plurals>
+
+    <plurals name="cleanup_selected_count">
+        <item quantity="one">Выбран %1$d</item>
+        <item quantity="few">Выбрано %1$d</item>
+        <item quantity="many">Выбрано %1$d</item>
+        <item quantity="other">Выбрано %1$d</item>
+    </plurals>
+
+    <plurals name="days_count">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дней</item>
+    </plurals>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_section_indexing">Индексация</string>
+    <string name="settings_charging_only">Индексировать только на зарядке</string>
+    <string name="settings_semantic_search">Искать по смыслу (офлайн)</string>
+    <string name="settings_semantic_search_hint">Находит скрины, даже если в них нет точного слова — например «лекарство» найдёт чек из аптеки.</string>
+    <string name="action_index_now">Проиндексировать</string>
+    <string name="action_pause_short">Пауза</string>
+    <string name="action_resume_short">Продолжить</string>
+    <string name="action_reindex_all">Переиндексировать все скриншоты</string>
+    <string name="settings_section_folders">Папки для поиска</string>
+    <string name="settings_folders_hint">Папки со скриншотами включены всегда. Можно добавить дополнительные папки из галереи.</string>
+    <string name="settings_section_ttl">Сроки для очереди очистки</string>
+    <string name="settings_ttl_otp">Разовые коды и OTP</string>
+    <string name="settings_ttl_receipts">Чеки и разовые покупки</string>
+    <string name="settings_ttl_no_text">Картинки без текста</string>
+    <string name="settings_section_backup">Локальный бэкап</string>
+    <string name="settings_backup_hint">Сохраняет заметки, теги и закреплённые скриншоты в JSON-файл на устройстве.</string>
+    <string name="action_export_backup">Экспортировать</string>
+    <string name="action_import_backup">Импортировать</string>
+    <string name="snackbar_backup_exported">Сохранено записей: %1$d</string>
+    <string name="snackbar_backup_imported">Восстановлено записей: %1$d</string>
+    <string name="snackbar_backup_failed">Не удалось обработать файл бэкапа — проверьте формат JSON</string>
+    <string name="settings_offline_title">Приватность и индекс</string>
+    <string name="settings_offline_body">Скриншоты, OCR и поиск работают локально на телефоне и никуда не отправляются. Интернет используется только для загрузки обновлений с GitHub.</string>
+    <string name="stats_indexed">Проиндексировано</string>
+    <string name="stats_pending">В очереди</string>
+    <string name="stats_failed">С ошибкой</string>
+    <string name="stats_db_size">Размер базы</string>
+
+    <!-- GitHub Updates -->
+    <string name="settings_section_updates">Обновления</string>
+    <string name="settings_current_version">Версия %1$s</string>
+    <string name="settings_auto_check_updates">Проверять обновления при запуске</string>
+    <string name="action_check_updates">Проверить обновления</string>
+    <string name="action_download_update">Скачать и установить</string>
+    <string name="action_install_update">Установить обновление</string>
+    <string name="action_cancel_download">Отменить загрузку</string>
+    <string name="update_checking">Проверяю GitHub…</string>
+    <string name="update_up_to_date">Установлена последняя версия</string>
+    <string name="update_available_title">Доступна версия %1$s</string>
+    <string name="update_available_banner">Доступно обновление %1$s</string>
+    <string name="action_open_update">Обновить</string>
+    <string name="update_downloading">Загрузка: %1$s из %2$s</string>
+    <string name="update_downloading_unknown">Загрузка: %1$s…</string>
+    <string name="update_ready_install">Файл скачан — можно устанавливать</string>
+    <string name="update_need_install_permission">Разрешите установку из этого источника в настройках и нажмите «Установить обновление» ещё раз</string>
+    <string name="update_error_prefix">Не удалось проверить обновления: %1$s</string>
+    <string name="update_no_apk_asset">В релизе %1$s нет APK для этого устройства</string>
+    <string name="action_reset_index">Сбросить индекс</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="dialog_reset_title">Сбросить локальный индекс?</string>
+    <plurals name="dialog_reset_body">
+        <item quantity="one">Будут удалены распознанный текст, заметки и теги для %1$d скриншота. Сами файлы в галерее останутся на месте.</item>
+        <item quantity="few">Будут удалены распознанный текст, заметки и теги для %1$d скриншотов. Сами файлы в галерее останутся на месте.</item>
+        <item quantity="many">Будут удалены распознанный текст, заметки и теги для %1$d скриншотов. Сами файлы в галерее останутся на месте.</item>
+        <item quantity="other">Будут удалены распознанный текст, заметки и теги для %1$d скриншотов. Сами файлы в галерее останутся на месте.</item>
+    </plurals>
+
+    <!-- System surfaces: Shortcuts, Quick Settings Tile, Widget -->
+    <string name="shortcut_search_short">Поиск</string>
+    <string name="shortcut_search_long">Поиск по скриншотам</string>
+    <string name="shortcut_cleanup_short">Очистка</string>
+    <string name="shortcut_cleanup_long">Разобрать старые скрины</string>
+    <string name="qs_tile_search_label">Поиск скринов</string>
+    <string name="widget_label">Поиск по скриншотам</string>
+    <string name="widget_description">Мгновенный офлайн-поиск по скриншотам с рабочего стола</string>
+    <string name="widget_search_hint">Найти скриншот…</string>
+    <string name="widget_search_cd">Открыть поиск по скриншотам</string>
+</resources>
