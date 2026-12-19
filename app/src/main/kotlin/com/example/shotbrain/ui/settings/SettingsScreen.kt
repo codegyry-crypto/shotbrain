@@ -74,6 +74,7 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     var showResetConfirm by remember { mutableStateOf(false) }
+    var showReindexAllConfirm by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -179,7 +180,7 @@ fun SettingsScreen(
             Spacer(Modifier.height(4.dp))
 
             TextButton(
-                onClick = onReindexAll,
+                onClick = { showReindexAllConfirm = true },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(
@@ -575,6 +576,43 @@ fun SettingsScreen(
         }
 
         Spacer(Modifier.height(16.dp))
+    }
+
+    if (showReindexAllConfirm) {
+        AlertDialog(
+            onDismissRequest = { showReindexAllConfirm = false },
+            title = {
+                Text(
+                    text = stringResource(R.string.dialog_reindex_all_title),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+            },
+            text = {
+                Text(
+                    text = pluralStringResource(
+                        R.plurals.dialog_reindex_all_body,
+                        state.totalActiveCount,
+                        state.totalActiveCount,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showReindexAllConfirm = false
+                        onReindexAll()
+                    },
+                ) {
+                    Text(stringResource(R.string.action_reindex_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showReindexAllConfirm = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
     }
 
     if (showResetConfirm) {

@@ -47,26 +47,32 @@ class ScreenshotIndexWorker(
 
             migrateClassifierIfNeeded(container)
 
+            val pendingAtStart = dao.countByIndexState(IndexState.PENDING)
             if (coordinator.isPaused.value) {
-                val remaining = dao.countByIndexState(IndexState.PENDING)
-                val total = dao.countAllActive()
-                if (remaining > 0) {
-                    coordinator.updateProgress(processed = (total - remaining).coerceAtLeast(0), total = total)
+                if (pendingAtStart > 0) {
+                    coordinator.updateProgress(processed = 0, total = pendingAtStart)
                 }
                 return Result.success()
             }
 
-            val totalActive = dao.countAllActive()
+            if (pendingAtStart == 0) {
+                coordinator.clear()
+                return Result.success()
+            }
+
+            var processedInRun = 0
             var pendingBatch = dao.getByIndexState(IndexState.PENDING, limit = BATCH_SIZE)
             while (pendingBatch.isNotEmpty() && !isStopped && !coordinator.isPaused.value) {
                 for (entity in pendingBatch) {
                     if (isStopped || coordinator.isPaused.value) break
                     val remaining = dao.countByIndexState(IndexState.PENDING)
+                    val totalForBanner = maxOf(pendingAtStart, processedInRun + remaining)
                     coordinator.updateProgress(
-                        processed = (totalActive - remaining).coerceAtLeast(0),
-                        total = totalActive,
+                        processed = processedInRun,
+                        total = totalForBanner,
                     )
                     indexSingle(entity)
+                    processedInRun++
                 }
                 pendingBatch = dao.getByIndexState(IndexState.PENDING, limit = BATCH_SIZE)
             }
@@ -76,8 +82,8 @@ class ScreenshotIndexWorker(
                 coordinator.clear()
             } else {
                 coordinator.updateProgress(
-                    processed = (totalActive - remainingAfter).coerceAtLeast(0),
-                    total = totalActive,
+                    processed = processedInRun,
+                    total = maxOf(pendingAtStart, processedInRun + remainingAfter),
                 )
             }
 
@@ -194,8 +200,8 @@ class ScreenshotIndexWorker(
 
         val indexed = dao.getAllByIndexStateOnce(IndexState.INDEXED)
         for (entity in indexed) {
+            // Never reset already-indexed screenshots back to PENDING on app updates.
             if (entity.ocrText.isBlank() && entity.qrPayload.isBlank()) {
-                dao.updateIndexState(entity.id, IndexState.PENDING)
                 continue
             }
             val extracted = EntityExtractor.extract(

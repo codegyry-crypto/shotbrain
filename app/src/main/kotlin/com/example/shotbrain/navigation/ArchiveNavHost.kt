@@ -467,7 +467,22 @@ fun ArchiveNavHost(
                             onSetReceiptRetention = viewModel::onSetReceiptRetention,
                             onSetNoTextRetention = viewModel::onSetNoTextRetention,
                             onToggleIndexingPause = viewModel::onToggleIndexingPause,
-                            onRunSyncNow = viewModel::onRunSyncNow,
+                            onRunSyncNow = {
+                                viewModel.onRunSyncNow { pending ->
+                                    scope.launch {
+                                        val msg = if (pending == 0) {
+                                            context.getString(R.string.snackbar_no_new_screenshots)
+                                        } else {
+                                            context.resources.getQuantityString(
+                                                R.plurals.snackbar_new_screenshots_queued,
+                                                pending,
+                                                pending,
+                                            )
+                                        }
+                                        snackbarHostState.showSnackbar(msg)
+                                    }
+                                }
+                            },
                             onReindexAll = viewModel::onReindexAll,
                             onExportBackup = {
                                 exportBackupLauncher.launch("screenshot_archive_backup.json")

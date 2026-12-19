@@ -155,10 +155,25 @@
     <string name="settings_charging_only">Индексировать только на зарядке</string>
     <string name="settings_semantic_search">Искать по смыслу (офлайн)</string>
     <string name="settings_semantic_search_hint">Находит скрины, даже если в них нет точного слова — например «лекарство» найдёт чек из аптеки.</string>
-    <string name="action_index_now">Проиндексировать</string>
+    <string name="action_index_now">Проверить новые</string>
     <string name="action_pause_short">Пауза</string>
     <string name="action_resume_short">Продолжить</string>
-    <string name="action_reindex_all">Переиндексировать все скриншоты</string>
+    <string name="action_reindex_all">Пересканировать всё заново</string>
+    <string name="dialog_reindex_all_title">Пересканировать весь архив?</string>
+    <string name="action_reindex_confirm">Пересканировать</string>
+    <plurals name="dialog_reindex_all_body">
+        <item quantity="one">Текст будет распознан заново для %1$d скриншота. Обычное обновление и кнопка «Проверить новые» уже отсканированные скрины не трогают.</item>
+        <item quantity="few">Текст будет распознан заново для %1$d скриншотов. Обычное обновление и кнопка «Проверить новые» уже отсканированные скрины не трогают.</item>
+        <item quantity="many">Текст будет распознан заново для %1$d скриншотов. Обычное обновление и кнопка «Проверить новые» уже отсканированные скрины не трогают.</item>
+        <item quantity="other">Текст будет распознан заново для %1$d скриншотов. Обычное обновление и кнопка «Проверить новые» уже отсканированные скрины не трогают.</item>
+    </plurals>
+    <string name="snackbar_no_new_screenshots">Новых скриншотов нет — все уже проиндексированы</string>
+    <plurals name="snackbar_new_screenshots_queued">
+        <item quantity="one">Найден %1$d новый скриншот — запущена индексация</item>
+        <item quantity="few">Найдено %1$d новых скриншота — запущена индексация</item>
+        <item quantity="many">Найдено %1$d новых скриншотов — запущена индексация</item>
+        <item quantity="other">Найдено %1$d новых скриншотов — запущена индексация</item>
+    </plurals>
     <string name="settings_section_folders">Папки для поиска</string>
     <string name="settings_folders_hint">Папки со скриншотами включены всегда. Можно добавить дополнительные папки из галереи.</string>
     <string name="settings_section_ttl">Сроки для очереди очистки</string>

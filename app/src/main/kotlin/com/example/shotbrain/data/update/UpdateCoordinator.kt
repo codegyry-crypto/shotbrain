@@ -50,10 +50,26 @@ class UpdateCoordinator(
     private var hasAutoChecked = false
     private var activeJob: Job? = null
 
+    init {
+        scope.launch(Dispatchers.IO) {
+            cleanupStaleUpdateCache()
+        }
+    }
+
     fun checkOnceSilently() {
         if (hasAutoChecked) return
         hasAutoChecked = true
         checkForUpdates(silent = true)
+    }
+
+    private fun cleanupStaleUpdateCache() {
+        val updatesDir = File(context.cacheDir, "updates")
+        if (!updatesDir.exists()) return
+        updatesDir.listFiles()?.forEach { file ->
+            if (file.name.endsWith(".apk") || file.name.endsWith(".tmp")) {
+                file.delete()
+            }
+        }
     }
 
     fun checkForUpdates(silent: Boolean = false) {

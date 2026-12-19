@@ -136,6 +136,47 @@ class ArchiveDatabaseFts5Test {
         assertEquals(1.0f, com.example.shotbrain.domain.search.VectorCodec.cosineSimilarity(vec, restored), 0.0001f)
     }
 
+    @Test
+    fun incrementalSync_neverResetsAlreadyIndexedScreenshots() = runTest {
+        val indexedId = dao.upsert(
+            sampleEntity(
+                mediaStoreId = 100L,
+                displayName = "Screenshot_20261219_100.png",
+                ocrText = "Привет, как дела?",
+                category = ScreenshotCategory.CHATS,
+            ),
+        )
+        val existingIds = dao.getAllMediaStoreIdsOnce().toHashSet()
+        assertTrue(100L in existingIds)
+
+        val incoming = listOf(
+            sampleEntity(
+                mediaStoreId = 100L,
+                displayName = "Screenshot_20261219_100.png",
+                ocrText = "",
+                category = ScreenshotCategory.OTHER,
+            ).copy(indexState = IndexState.PENDING),
+            sampleEntity(
+                mediaStoreId = 101L,
+                displayName = "Screenshot_20261219_101.png",
+                ocrText = "",
+                category = ScreenshotCategory.OTHER,
+            ).copy(indexState = IndexState.PENDING),
+        )
+
+        val newOnly = incoming.filter { it.mediaStoreId !in existingIds }
+        assertEquals(1, newOnly.size)
+        assertEquals(101L, newOnly.first().mediaStoreId)
+        dao.insertAll(newOnly)
+
+        val kept = dao.getById(indexedId)
+        assertEquals(IndexState.INDEXED, kept?.indexState)
+        assertEquals(ScreenshotCategory.CHATS, kept?.primaryCategory)
+        assertEquals("Привет, как дела?", kept?.ocrText)
+        assertEquals(1, dao.countByIndexState(IndexState.PENDING))
+        assertEquals(1, dao.countByIndexState(IndexState.INDEXED))
+    }
+
     private fun sampleEntity(
         mediaStoreId: Long,
         displayName: String,

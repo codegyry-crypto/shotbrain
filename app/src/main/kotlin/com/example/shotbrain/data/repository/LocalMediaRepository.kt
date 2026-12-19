@@ -154,10 +154,13 @@ class LocalMediaRepository(
         screenshotDao.observePinnedCount()
 
     override suspend fun syncFromMediaStore(): Int {
-        val count = scanner.syncScreenshots()
-        indexScheduler.enqueueSyncAndIndex(requiresCharging = chargingOnlyProvider(), forceReplace = false)
+        val insertedCount = scanner.syncScreenshots()
+        val pendingCount = screenshotDao.countByIndexState(IndexState.PENDING)
+        if (insertedCount > 0 || pendingCount > 0) {
+            indexScheduler.enqueueSyncAndIndex(requiresCharging = chargingOnlyProvider(), forceReplace = false)
+        }
         indexScheduler.scheduleContentUriObserver()
-        return count
+        return insertedCount
     }
 
     override suspend fun importSharedImage(uri: Uri): Long? {

@@ -133,13 +133,22 @@ class MediaStoreScanner(
             }
         }
 
-        if (discovered.isNotEmpty()) {
-            screenshotDao.insertAll(discovered)
+        val existingIds = screenshotDao.getAllMediaStoreIdsOnce().toHashSet()
+        val newEntries = discovered.filter { it.mediaStoreId !in existingIds }
+        if (newEntries.isNotEmpty()) {
+            screenshotDao.insertAll(newEntries)
         }
+
         if (activeMediaIds.isNotEmpty()) {
-            screenshotDao.deleteMissingMedia(activeMediaIds)
+            val activeSet = activeMediaIds.toHashSet()
+            val missingIds = existingIds.filter { it > 0L && it !in activeSet }
+            if (missingIds.isNotEmpty()) {
+                missingIds.chunked(500).forEach { chunk ->
+                    screenshotDao.deleteByMediaStoreIds(chunk)
+                }
+            }
         }
-        discovered.size
+        newEntries.size
     }
 
     private fun isScreenshotCandidate(relativePath: String, bucket: String, name: String): Boolean {

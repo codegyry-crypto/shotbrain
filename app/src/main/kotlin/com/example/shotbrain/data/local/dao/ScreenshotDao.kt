@@ -226,6 +226,12 @@ interface ScreenshotDao {
     @Query("UPDATE screenshots SET isTrashed = :trashed WHERE id IN (:ids)")
     suspend fun markTrashed(ids: List<Long>, trashed: Boolean)
 
+    @Query("SELECT mediaStoreId FROM screenshots WHERE mediaStoreId > 0")
+    suspend fun getAllMediaStoreIdsOnce(): List<Long>
+
+    @Query("DELETE FROM screenshots WHERE mediaStoreId IN (:mediaStoreIds)")
+    suspend fun deleteByMediaStoreIds(mediaStoreIds: List<Long>)
+
     // Keep negative mediaStoreIds (manually shared imports stored inside app filesDir).
     @Query("DELETE FROM screenshots WHERE mediaStoreId > 0 AND mediaStoreId NOT IN (:activeMediaStoreIds)")
     suspend fun deleteMissingMedia(activeMediaStoreIds: List<Long>)

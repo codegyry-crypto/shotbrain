@@ -158,11 +158,16 @@ class SettingsViewModel(
         }
     }
 
-    fun onRunSyncNow() {
+    fun onRunSyncNow(onResult: (Int) -> Unit = {}) {
         viewModelScope.launch {
+            runCatching { scanner.syncScreenshots() }
             screenshotDao.resetFailedToPending()
             indexingCoordinator.clearError()
-            indexScheduler.enqueueSyncAndIndex(requiresCharging = false, forceReplace = true)
+            val pending = screenshotDao.countByIndexState(IndexState.PENDING)
+            if (pending > 0) {
+                indexScheduler.enqueueSyncAndIndex(requiresCharging = false, forceReplace = false)
+            }
+            onResult(pending)
         }
     }
 
