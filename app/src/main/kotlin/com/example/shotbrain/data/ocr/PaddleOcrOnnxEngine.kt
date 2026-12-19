@@ -13,6 +13,7 @@ import com.example.shotbrain.domain.ocr.CtcDecoder
 import com.example.shotbrain.domain.ocr.DbNetPostProcessor
 import com.example.shotbrain.domain.ocr.ImageTilePlanner
 import com.example.shotbrain.domain.ocr.OcrEngine
+import com.example.shotbrain.domain.search.TextNormalizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -156,9 +157,10 @@ class PaddleOcrOnnxEngine(
             val crop = Bitmap.createBitmap(tileBitmap, x1, y1, cropW, cropH)
             try {
                 val decoded = recognizeCrop(env, rec, crop)
-                if (decoded.text.isNotBlank()) {
+                val cleanedText = TextNormalizer.fixMixedCyrillicHomoglyphs(decoded.text)
+                if (cleanedText.isNotBlank()) {
                     result += OcrLine(
-                        text = decoded.text,
+                        text = cleanedText,
                         box = box,
                         confidence = decoded.confidence,
                     )

@@ -33,4 +33,13 @@ class TextNormalizerTest {
     fun toFts5PrefixQuery_returnsEmptyForBlankInput() {
         assertEquals("", TextNormalizer.toFts5PrefixQuery("   ... — ! "))
     }
+
+    @Test
+    fun fixMixedCyrillicHomoglyphs_repairsOcrMixedScriptWithoutTouchingLatin() {
+        // Latin a/p/o inside Cyrillic "Пароль", Latin T/O inside "ИТОГО", pure Latin preserved.
+        assertEquals(
+            "Пароль: Home2026! ИТОГО github.com",
+            TextNormalizer.fixMixedCyrillicHomoglyphs("Пapoль: Home2026! ИTOГO github.com"),
+        )
+    }
 }

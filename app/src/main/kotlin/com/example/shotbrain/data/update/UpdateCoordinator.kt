@@ -152,7 +152,11 @@ class UpdateCoordinator(
                 apkFile = apkFile,
                 needsInstallPermission = true,
             )
-            runCatching { context.startActivity(installer.createUnknownSourcesIntent()) }
+            try {
+                context.startActivity(installer.createUnknownSourcesIntent())
+            } catch (_: Throwable) {
+                // Settings activity unavailable on this device.
+            }
             return
         }
         _state.value = AppUpdateState.ReadyToInstall(
@@ -160,9 +164,10 @@ class UpdateCoordinator(
             apkFile = apkFile,
             needsInstallPermission = false,
         )
-        runCatching { context.startActivity(installer.createInstallIntent(apkFile)) }
-            .onFailure { err ->
-                _state.value = AppUpdateState.Error(err.message?.take(100) ?: "Не удалось открыть установщик")
-            }
+        try {
+            context.startActivity(installer.createInstallIntent(apkFile))
+        } catch (err: Throwable) {
+            _state.value = AppUpdateState.Error(err.message?.take(100) ?: "Не удалось открыть установщик")
+        }
     }
 }

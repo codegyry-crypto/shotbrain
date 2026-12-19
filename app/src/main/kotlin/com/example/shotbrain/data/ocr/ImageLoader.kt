@@ -23,9 +23,16 @@ class ImageLoader(private val context: Context) {
     ): Bitmap? = withContext(Dispatchers.IO) {
         val resolver = context.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        resolver.openInputStream(uri)?.use { stream ->
-            BitmapFactory.decodeStream(stream, null, bounds)
-        } ?: return@withContext null
+        val opened = try {
+            resolver.openInputStream(uri)?.use { stream ->
+                // decodeStream with inJustDecodeBounds=true always returns null; return true explicitly.
+                BitmapFactory.decodeStream(stream, null, bounds)
+                true
+            } ?: false
+        } catch (_: Throwable) {
+            false
+        }
+        if (!opened) return@withContext null
 
         val srcW = bounds.outWidth
         val srcH = bounds.outHeight
@@ -43,8 +50,12 @@ class ImageLoader(private val context: Context) {
             inSampleSize = sampleSize
             inPreferredConfig = Bitmap.Config.ARGB_8888
         }
-        val decoded = resolver.openInputStream(uri)?.use { stream ->
-            BitmapFactory.decodeStream(stream, null, decodeOptions)
+        val decoded = try {
+            resolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, decodeOptions)
+            }
+        } catch (_: Throwable) {
+            null
         } ?: return@withContext null
 
         val rotationDegrees = readExifRotation(uri)

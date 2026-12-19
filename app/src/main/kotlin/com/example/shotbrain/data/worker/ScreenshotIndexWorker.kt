@@ -101,6 +101,7 @@ class ScreenshotIndexWorker(
 
         val bitmap = container.imageLoader.loadBitmap(entity.contentUri.toUri())
         if (bitmap == null) {
+            container.indexingCoordinator.reportError("ImageDecodeFailed")
             dao.updateIndexState(entity.id, IndexState.FAILED)
             return
         }
@@ -233,6 +234,6 @@ class ScreenshotIndexWorker(
         const val KEY_SINGLE_SCREENSHOT_ID = "single_screenshot_id"
         const val KEY_FROM_CONTENT_TRIGGER = "from_content_trigger"
         private const val BATCH_SIZE = 8
-        private const val CURRENT_CLASSIFIER_VERSION = 2
+        private const val CURRENT_CLASSIFIER_VERSION = 3
     }
 }
